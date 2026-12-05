@@ -85,17 +85,11 @@ O workflow `.github/workflows/deploy-pages.yml` publica o conteúdo de `calculad
 no GitHub Pages quando há alterações nessa pasta ou no próprio workflow na branch `main`.
 Também pode ser iniciado manualmente pela aba **Actions**.
 
-Para habilitar a primeira publicação, confirme em **Settings → Pages → Build and deployment**
-que a fonte está definida como **GitHub Actions**. Depois que as alterações do workflow
-forem integradas à `main`, acompanhe a execução **Deploy calculator to GitHub Pages** na aba
-**Actions**. A URL pública só deve ser divulgada depois que o deploy terminar com sucesso e
-o endereço fornecido pelo ambiente `github-pages` tiver sido verificado.
-
-**Status atual: não publicado.** No momento da configuração, a API do GitHub Pages retornou
-404 (site Pages ainda não configurado) e o endereço esperado para este repositório respondeu
-HTTP 404. É necessário integrar o workflow à `main`, habilitar a fonte **GitHub Actions** se
-necessário e confirmar uma execução bem-sucedida antes de registrar qualquer URL pública.
-`http://localhost:8000` nas instruções acima é apenas o endereço local do servidor, não um
+O GitHub Pages está configurado para usar **GitHub Actions** e o deploy foi verificado com
+sucesso. **URL pública:** [https://josenetomg.github.io/DIO-Desafio-Calculadora-Eco-Trip/](https://josenetomg.github.io/DIO-Desafio-Calculadora-Eco-Trip/).
+A execução bem-sucedida pode ser consultada em
+[Deploy calculator to GitHub Pages](https://github.com/josenetomg/DIO-Desafio-Calculadora-Eco-Trip/actions/runs/47572272622).
+`http://localhost:8000` nas instruções acima é apenas o endereço local do servidor, não o
 endereço público.
 
 ## Evidência visual
