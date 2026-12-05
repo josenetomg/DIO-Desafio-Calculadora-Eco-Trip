@@ -81,9 +81,22 @@ O HTML carrega os módulos na ordem solicitada: `data.js`, `calculator.js` e `ap
 
 ## Publicação
 
-**URL pública: não publicada / não identificada.** O repositório não informa uma URL de
-homepage e esta implementação não foi publicada. `http://localhost:8000` nas instruções é
-apenas o endereço local do servidor de desenvolvimento, não um endereço público.
+O workflow `.github/workflows/deploy-pages.yml` publica o conteúdo de `calculadora-co2/`
+no GitHub Pages quando há alterações nessa pasta ou no próprio workflow na branch `main`.
+Também pode ser iniciado manualmente pela aba **Actions**.
+
+Para habilitar a primeira publicação, confirme em **Settings → Pages → Build and deployment**
+que a fonte está definida como **GitHub Actions**. Depois que as alterações do workflow
+forem integradas à `main`, acompanhe a execução **Deploy calculator to GitHub Pages** na aba
+**Actions**. A URL pública só deve ser divulgada depois que o deploy terminar com sucesso e
+o endereço fornecido pelo ambiente `github-pages` tiver sido verificado.
+
+**Status atual: não publicado.** No momento da configuração, a API do GitHub Pages retornou
+404 (site Pages ainda não configurado) e o endereço esperado para este repositório respondeu
+HTTP 404. É necessário integrar o workflow à `main`, habilitar a fonte **GitHub Actions** se
+necessário e confirmar uma execução bem-sucedida antes de registrar qualquer URL pública.
+`http://localhost:8000` nas instruções acima é apenas o endereço local do servidor, não um
+endereço público.
 
 ## Evidência visual
 
