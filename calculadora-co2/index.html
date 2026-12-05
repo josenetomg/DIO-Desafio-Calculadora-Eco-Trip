@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#153f36">
+    <meta name="description" content="Estime as emissões de CO₂ da sua viagem e o custo indicativo para compensá-las.">
+    <title>EcoTrip | Calculadora de CO₂</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#calculadora">Pular para a calculadora</a>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="EcoTrip, início">
+        <span class="brand-mark" aria-hidden="true">e</span>
+        <span>eco<span class="brand-accent">trip</span></span>
+      </a>
+      <span class="header-note"><span class="status-dot"></span> Pequenas escolhas, grandes caminhos</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow"><span aria-hidden="true">✳</span> VIAJE COM MAIS CONSCIÊNCIA</p>
+          <h1 id="page-title">O impacto da sua viagem, <span>em perspectiva.</span></h1>
+          <p class="intro-text">
+            Descubra uma estimativa das emissões do seu trajeto e conheça o valor indicativo
+            para compensá-las com créditos de carbono.
+          </p>
+          <div class="trust-note">
+            <span class="leaf-icon" aria-hidden="true">↗</span>
+            <span>Uma estimativa clara para ajudar você a escolher melhor.</span>
+          </div>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="hill hill-back"></div>
+          <div class="hill hill-front"></div>
+          <div class="art-label"><span>CO₂</span><span>menos é mais</span></div>
+          <div class="art-route"><span></span><span></span><span></span><span></span></div>
+        </div>
+      </section>
+
+      <section class="calculator-layout" id="calculadora" aria-label="Calculadora de emissões">
+        <form class="calculator-card" id="trip-form" novalidate>
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">SUA PRÓXIMA VIAGEM</p>
+              <h2>Monte seu trajeto</h2>
+            </div>
+            <span class="step-badge">01 <span>/ 02</span></span>
+          </div>
+
+          <div class="field">
+            <label for="distance">Distância do trajeto</label>
+            <div class="input-with-unit">
+              <input id="distance" name="distance" type="number" min="0.1" max="40000" step="any" value="120" inputmode="decimal" required>
+              <span>km</span>
+            </div>
+            <p class="field-hint">Informe a distância de ida. A volta pode ser incluída abaixo.</p>
+          </div>
+
+          <div class="field">
+            <label for="mode">Como você vai viajar?</label>
+            <div class="select-wrap">
+              <select id="mode" name="mode" required>
+                <option value="car-gasoline">Carro a gasolina</option>
+                <option value="car-diesel">Carro a diesel</option>
+                <option value="bus">Ônibus</option>
+                <option value="train">Trem ou metrô</option>
+                <option value="flight">Avião</option>
+                <option value="bicycle">Bicicleta ou caminhada</option>
+              </select>
+              <span aria-hidden="true">⌄</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="passengers-field">
+              <label for="passengers" id="passengers-label">Pessoas no carro</label>
+              <div class="input-with-unit">
+                <input id="passengers" name="passengers" type="number" min="1" max="99" step="1" value="1" inputmode="numeric" required>
+                <span>pessoas</span>
+              </div>
+              <p class="field-hint" id="passengers-hint">As emissões do veículo serão divididas entre as pessoas.</p>
+            </div>
+            <label class="return-toggle" for="round-trip">
+              <input id="round-trip" name="roundTrip" type="checkbox">
+              <span class="toggle-ui" aria-hidden="true"></span>
+              <span><strong>Ida e volta</strong><small>Dobrar a distância</small></span>
+            </label>
+          </div>
+
+          <div class="field credit-field">
+            <label for="credit-price">Preço de referência do crédito</label>
+            <div class="input-with-unit currency-input">
+              <span>R$</span>
+              <input id="credit-price" name="creditPrice" type="number" min="0" max="100000" step="any" value="75" inputmode="decimal" required>
+              <span>/ tCO₂e</span>
+            </div>
+            <p class="field-hint">Valor ilustrativo. Ajuste conforme a cotação do projeto escolhido.</p>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="calculate-button" type="submit">
+            Calcular impacto <span aria-hidden="true">↗</span>
+          </button>
+          <p class="privacy-note"><span aria-hidden="true">◈</span> Seus dados ficam só neste navegador.</p>
+        </form>
+
+        <section class="results-card" aria-labelledby="results-title" aria-live="polite">
+          <div class="results-topline">
+            <span class="result-icon" aria-hidden="true">↗</span>
+            <span class="result-caption">ESTIMATIVA DA VIAGEM</span>
+            <span class="result-tag">SEU RESULTADO</span>
+          </div>
+          <h2 id="results-title">Sua pegada de carbono</h2>
+          <div class="emissions-total">
+            <span class="big-number" id="total-emissions">—</span>
+            <span class="big-unit">kg de CO₂e</span>
+          </div>
+          <p class="per-person" id="per-person">Preencha os dados e calcule sua viagem.</p>
+          <div class="result-divider"></div>
+          <div class="result-detail">
+            <span class="detail-icon" aria-hidden="true">⌁</span>
+            <div><span class="detail-label">Créditos equivalentes</span><strong id="credit-amount">—</strong></div>
+          </div>
+          <div class="result-detail">
+            <span class="detail-icon coin-icon" aria-hidden="true">R$</span>
+            <div><span class="detail-label">Custo indicativo para compensar</span><strong id="offset-cost">—</strong></div>
+          </div>
+          <div class="result-footnote">
+            <span aria-hidden="true">ⓘ</span>
+            <p>
+              <strong>Uma estimativa, não uma compra.</strong> Créditos de carbono apoiam
+              projetos climáticos; eles não apagam as emissões da viagem.
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <section class="how-it-works" aria-label="Como interpretar o resultado">
+        <span class="how-icon" aria-hidden="true">✳</span>
+        <p><strong>Como ler o resultado</strong> — calculamos as emissões estimadas do trajeto e comparamos com a equivalência de créditos necessária para compensá-las.</p>
+        <a href="#sobre-os-creditos">Entenda os créditos <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="carbon-info" id="sobre-os-creditos" aria-labelledby="credits-title">
+        <p class="eyebrow">INFORMAÇÃO COM TRANSPARÊNCIA</p>
+        <h2 id="credits-title">Sobre créditos de carbono</h2>
+        <p>
+          Um crédito representa, em geral, uma tonelada de CO₂ equivalente reduzida ou removida
+          por um projeto verificado. A estimativa acima não compra créditos nem garante que um
+          projeto seja legítimo. Antes de apoiar um projeto, confira sua metodologia, verificação,
+          registro público e política contra dupla contagem.
+        </p>
+        <p class="sources">
+          Referências para saber mais:
+          <a href="https://www.gov.uk/government/collections/government-conversion-factors-for-company-reporting" target="_blank" rel="noreferrer">fatores de conversão do governo do Reino Unido</a>
+          e <a href="https://registry.verra.org/app/search/VCS" target="_blank" rel="noreferrer">registro público da Verra</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#" aria-label="EcoTrip, voltar ao início">
+        <span class="brand-mark" aria-hidden="true">e</span>
+        <span>eco<span class="brand-accent">trip</span></span>
+      </a>
+      <span>Uma viagem mais consciente começa com informação.</span>
+      <span>© <span id="current-year"></span> EcoTrip</span>
+    </footer>
+
+    <script type="module" src="./js/data.js"></script>
+    <script type="module" src="./js/calculator.js"></script>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
