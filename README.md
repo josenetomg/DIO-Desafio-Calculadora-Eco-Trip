@@ -94,7 +94,8 @@ endereço público.
 
 ## Evidência visual
 
-Foi capturada uma prévia real da aplicação com o exemplo inicial de 120 km em carro a
-gasolina: 23,1 kg CO₂e e custo indicativo de R$ 1,73, usando o preço padrão de R$ 75/tCO₂e.
-O PNG está anexado à sessão Copilot como evidência de portfólio; não está versionado neste
-repositório. A captura mostra o estado inicial, sem ida e volta e com uma pessoa no carro.
+Captura real da [calculadora publicada](https://josenetomg.github.io/DIO-Desafio-Calculadora-Eco-Trip/)
+com uma viagem de 120 km em carro a gasolina, uma pessoa e somente ida. O resultado exibido
+é 23,1 kg CO₂e e custo indicativo de R$ 1,73 com o preço padrão de R$ 75/tCO₂e.
+
+![Calculadora EcoTrip publicada com a viagem de 120 km calculada](evidencias/calculadora-eco-trip-120km.png)
